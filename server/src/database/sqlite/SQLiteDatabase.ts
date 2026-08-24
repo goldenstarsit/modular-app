@@ -1,5 +1,6 @@
 import sqlite3 from "sqlite3";
 import type { Database } from "../../core/database/Database.js";
+import type { DatabaseParams } from "../../core/database/DatabaseTypes.js";
 
 export class SQLiteDatabase implements Database {
   private db: sqlite3.Database | null = null;
@@ -41,7 +42,7 @@ export class SQLiteDatabase implements Database {
 
   async execute(
     sql: string,
-    params: unknown[] = []
+    params: DatabaseParams = []
   ): Promise<{ changes: number; lastInsertId: number }> {
     await this.connect();
 
@@ -66,7 +67,7 @@ export class SQLiteDatabase implements Database {
 
   async query<T = unknown>(
     sql: string,
-    params: unknown[] = []
+    params: DatabaseParams = []
   ): Promise<T[]> {
     await this.connect();
 

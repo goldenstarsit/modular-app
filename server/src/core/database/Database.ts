@@ -1,18 +1,21 @@
+import type {
+  DatabaseParams,
+  ExecuteResult
+} from "./DatabaseTypes.js";
+
 export interface Database {
   connect(): Promise<void>;
+
   close(): Promise<void>;
 
   execute(
     sql: string,
-    params?: unknown[]
-  ): Promise<{
-    changes: number;
-    lastInsertId: number;
-  }>;
+    params?: DatabaseParams
+  ): Promise<ExecuteResult>;
 
   query<T = unknown>(
     sql: string,
-    params?: unknown[]
+    params?: DatabaseParams
   ): Promise<T[]>;
 
   transaction<T>(
